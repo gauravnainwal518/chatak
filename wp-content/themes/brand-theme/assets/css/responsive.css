@@ -1,0 +1,33 @@
+/* ==========================================================================
+   responsive.css — Cross-cutting breakpoint overrides
+   Components are mobile-first and keep their own media queries next to
+   their styles. This file holds only page-wide adjustments that do not
+   belong to a single component (added during Stage 11 testing).
+
+   Breakpoints:  480px (large phone) · 768px (tablet) · 1024px (laptop) · 1280px (desktop)
+   ========================================================================== */
+
+/* Small phones: full-width buttons in stacked groups */
+@media (max-width: 479px) {
+  .btn-group--stack-mobile {
+    flex-direction: column;
+  }
+
+  .btn-group--stack-mobile .btn {
+    width: 100%;
+  }
+}
+
+/* Print: hide chrome, show content */
+@media print {
+  .site-header,
+  .site-footer,
+  .back-to-top,
+  .skip-link {
+    display: none !important;
+  }
+
+  body {
+    color: #000;
+  }
+}
